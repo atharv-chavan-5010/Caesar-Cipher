@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Caesar Cipher Web App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input, textarea { width: 100%; margin-bottom: 10px; }
+        .result { background: #f0f0f0; padding: 10px; margin-top: 10px; }
+        .brute { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Caesar Cipher Web App</h1>
+    <form method="post">
+        <label>Text:</label>
+        <textarea name="text" rows="4"></textarea>
+        <label>Key (1-25):</label>
+        <input type="text" name="key">
+        <button type="submit" name="action" value="encrypt">Encrypt</button>
+        <button type="submit" name="action" value="decrypt">Decrypt</button>
+        <button type="submit" name="action" value="brute">Brute-force</button>
+    </form>
+    {% if result %}
+        <div class="result"><strong>Result:</strong> {{ result }}</div>
+    {% endif %}
+    {% if brute_results %}
+        <div class="brute">
+            <strong>Brute-force Results:</strong>
+            <ul>
+            {% for key, text in brute_results %}
+                <li>Key {{ key }}: {{ text }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>
